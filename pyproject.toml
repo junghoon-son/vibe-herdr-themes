@@ -1,0 +1,33 @@
+[project]
+name = "vibe-herdr-themes"
+version = "0.1.0"
+description = "TUI-based English-prompt vibe themer for Herdr with live reload, recent-10 cycling, bookmarks, and TOML/JSON export"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "httpx>=0.27.0",
+    "textual>=1.0.0",
+    "tomlkit>=0.13.0",
+]
+
+[project.scripts]
+vibe-herdr = "vibe_herdr.cli:main"
+vibe-herdr-themes = "vibe_herdr.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/vibe_herdr"]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.0",
+    "pytest-asyncio>=0.24.0",
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
